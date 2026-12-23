@@ -262,18 +262,19 @@
         <p>https://maryamkhan-orbit-ai-uok.streamlit.app</p>
       </div>
 
-      <form id="reviewForm">
+      <!-- FORMSPREE-INTEGRATED FORM -->
+      <form id="reviewForm" action="https://formspree.io/f/meakplgy" method="POST">
         <div class="review-field">
           <label>Name:</label>
-          <input type="text" id="revName" required />
+          <input type="text" name="name" required />
         </div>
         <div class="review-field">
           <label>Department:</label>
-          <input type="text" id="revDept" required />
+          <input type="text" name="department" required />
         </div>
         <div class="review-field">
           <label>Designation:</label>
-          <input type="text" id="revDesig" required />
+          <input type="text" name="designation" required />
         </div>
 
         <p style="font-weight:700; margin-top:20px; color:#1f2a44;">
@@ -325,12 +326,12 @@
 
         <div class="open-question">
           <label>What did you like most?</label>
-          <textarea id="likedMost"></textarea>
+          <textarea name="liked_most"></textarea>
         </div>
 
         <div class="open-question">
           <label>Suggestions for improvement?</label>
-          <textarea id="suggestions"></textarea>
+          <textarea name="suggestions"></textarea>
         </div>
 
         <button type="submit" class="review-btn">Submit Review ✅</button>
@@ -350,6 +351,7 @@
 <script>
   const TARGET_URL = "https://maryamkhan-orbit-ai-uok.streamlit.app";
 
+  // Registration animation
   document.getElementById("regForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -374,26 +376,29 @@
     setTimeout(() => document.getElementById("passAnim").classList.add("pop"), 1200);
   });
 
-  document.getElementById("reviewForm").addEventListener("submit", function(e) {
+  // Review Formspree submission via AJAX (so page doesn't reload)
+  document.getElementById("reviewForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    // Collect review data (also saved to localStorage as backup)
-    const reviewData = {
-      name: document.getElementById("revName").value,
-      department: document.getElementById("revDept").value,
-      designation: document.getElementById("revDesig").value,
-      interface: document.querySelector('input[name="interface"]:checked')?.value,
-      accuracy: document.querySelector('input[name="accuracy"]:checked')?.value,
-      ai_usefulness: document.querySelector('input[name="ai"]:checked')?.value,
-      educational_value: document.querySelector('input[name="edu"]:checked')?.value,
-      liked_most: document.getElementById("likedMost").value,
-      suggestions: document.getElementById("suggestions").value
-    };
+    const form = e.target;
+    const data = new FormData(form);
 
-    localStorage.setItem("orbit_ai_review", JSON.stringify(reviewData));
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { "Accept": "application/json" }
+      });
 
-    document.getElementById("reviewForm").classList.add("hidden");
-    document.getElementById("reviewDone").classList.remove("hidden");
+      if (response.ok) {
+        form.classList.add("hidden");
+        document.getElementById("reviewDone").classList.remove("hidden");
+      } else {
+        alert("There was a problem submitting your review. Please try again.");
+      }
+    } catch (err) {
+      alert("Network error. Please check your internet connection and try again.");
+    }
   });
 </script>
 </body>
