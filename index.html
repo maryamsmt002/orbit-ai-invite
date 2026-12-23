@@ -6,202 +6,65 @@
 <title>ORBIT-AI — Official Space Invitation</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-  :root {
-    --card: #0b1126;
-    --gold: #d9a84e;
-    --blue: #00d2ff;
-    --light: #e8eefc;
-    --muted: #9fb0d0;
-  }
+  :root { --card:#0b1126; --gold:#d9a84e; --blue:#00d2ff; --light:#e8eefc; --muted:#9fb0d0; }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: radial-gradient(circle at top, #101a3a 0%, #050814 60%, #000 100%);
-    color: var(--light);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 24px;
+    margin:0; font-family:'Segoe UI',Tahoma,sans-serif;
+    background:radial-gradient(circle at top,#101a3a 0%,#050814 60%,#000 100%);
+    color:var(--light); min-height:100vh; display:flex; justify-content:center; padding:24px;
   }
-  .container { max-width: 900px; width: 100%; }
-  h1 { color: var(--gold); margin-bottom: 4px; }
-  .sub { color: var(--muted); margin-bottom: 20px; }
-  .card {
-    background: var(--card);
-    border: 1px solid #1e2c55;
-    border-radius: 14px;
-    padding: 24px;
-  }
-  label { display: block; margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
-  input, select {
-    width: 100%; padding: 10px; margin-top: 4px; border-radius: 8px;
-    border: 1px solid #263a6e; background: #060b1c; color: var(--light);
-  }
-  button {
-    margin-top: 18px; width: 100%; padding: 12px;
-    background: linear-gradient(90deg, var(--gold), #f2c879);
-    color: #080c1a; font-weight: 700; border: none; border-radius: 10px;
-    cursor: pointer; font-size: 1rem;
-  }
-  .hidden { display: none; }
+  .container { max-width:900px; width:100%; }
+  h1 { color:var(--gold); margin-bottom:4px; }
+  .sub { color:var(--muted); margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid #1e2c55; border-radius:14px; padding:24px; }
+  label { display:block; margin-top:12px; font-size:.9rem; color:var(--muted); }
+  input,select { width:100%; padding:10px; margin-top:4px; border-radius:8px; border:1px solid #263a6e; background:#060b1c; color:var(--light); }
+  button { margin-top:18px; width:100%; padding:12px; background:linear-gradient(90deg,var(--gold),#f2c879); color:#080c1a; font-weight:700; border:none; border-radius:10px; cursor:pointer; font-size:1rem; }
+  .hidden { display:none; }
 
-  /* ENVELOPE + PASS ANIMATION */
-  .stage {
-    position: relative;
-    height: 400px;
-    margin: 24px auto;
-    max-width: 720px;
-    perspective: 1400px;
-    overflow: hidden;
-  }
+  .stage { position:relative; height:400px; margin:24px auto; max-width:720px; perspective:1400px; overflow:hidden; }
   .envelope-box {
-    position: absolute;
-    bottom: 20px; left: 50%;
-    transform: translateX(-50%);
-    width: 380px; height: 230px;
-    background: linear-gradient(135deg, #09112b, #14204a);
-    border: 2px solid #2b3f78;
-    border-radius: 14px;
-    box-shadow: 0 14px 40px rgba(0,0,0,0.65);
+    position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+    width:380px; height:230px;
+    background:linear-gradient(135deg,#09112b,#14204a);
+    border:2px solid #2b3f78; border-radius:14px;
+    box-shadow:0 14px 40px rgba(0,0,0,.65);
   }
-  .envelope-label {
-    position: absolute;
-    bottom: 18px; width: 100%;
-    text-align: center;
-    color: #9fb0d0;
-    font-size: 0.8rem;
-    letter-spacing: 0.5px;
-  }
+  .envelope-label { position:absolute; bottom:18px; width:100%; text-align:center; color:#9fb0d0; font-size:.8rem; letter-spacing:.5px; }
   .flap {
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 115px;
-    background: #152552;
-    border-bottom: 2px solid #2b3f78;
-    transform-origin: top;
-    transition: transform 1.1s ease;
-    z-index: 6;
-    border-radius: 12px 12px 0 0;
+    position:absolute; top:0; left:0; width:100%; height:115px;
+    background:#152552; border-bottom:2px solid #2b3f78;
+    transform-origin:top; transition:transform 1.1s ease; z-index:6;
+    border-radius:12px 12px 0 0;
   }
-  .flap.open { transform: rotateX(180deg); }
+  .flap.open { transform:rotateX(180deg); }
 
   .pass-anim {
-    position: absolute;
-    left: 50%; bottom: 35px;
-    transform: translateX(-50%) translateY(140px) scale(0.75);
-    opacity: 0;
-    width: 640px;
-    transition: transform 1.3s cubic-bezier(.2,.9,.3,1.15), opacity 0.9s ease;
-    z-index: 4;
+    position:absolute; left:50%; bottom:35px;
+    transform:translateX(-50%) translateY(140px) scale(.75);
+    opacity:0; width:640px;
+    transition:transform 1.3s cubic-bezier(.2,.9,.3,1.15), opacity .9s ease;
+    z-index:4;
   }
-  .pass-anim.pop {
-    transform: translateX(-50%) translateY(-175px) scale(1);
-    opacity: 1;
-    z-index: 8;
-  }
-  .pass-stage { position: relative; width: 100%; }
-  .pass-img { width: 100%; border-radius: 12px; display: block; }
+  .pass-anim.pop { transform:translateX(-50%) translateY(-175px) scale(1); opacity:1; z-index:8; }
+  .pass-stage { position:relative; width:100%; }
+  .pass-img { width:100%; border-radius:12px; display:block; }
+  .pass-overlay-name { position:absolute; left:13%; bottom:12%; color:#fff; font-weight:700; font-size:.9rem; background:rgba(5,8,20,.65); padding:3px 8px; border-radius:6px; }
+  .pass-overlay-qr { position:absolute; right:6%; top:17%; background:#fff; padding:5px; border-radius:8px; }
+  #qrcode { width:130px; height:130px; }
 
-  .pass-overlay-name {
-    position: absolute; left: 13%; bottom: 12%;
-    color: #fff; font-weight: 700; font-size: 0.9rem;
-    background: rgba(5,8,20,0.65); padding: 3px 8px; border-radius: 6px;
-  }
-  .pass-overlay-qr {
-    position: absolute; right: 6%; top: 17%;
-    background: #fff; padding: 5px; border-radius: 8px;
-  }
-  #qrcode { width: 130px; height: 130px; }
+  .guide-img { width:100%; border-radius:12px; margin-top:12px; background:#fff; }
+  .section-title { margin-top:32px; color:var(--gold); }
 
-  .guide-img { width: 100%; border-radius: 12px; margin-top: 12px; background: #fff; }
-  .section-title { margin-top: 32px; color: var(--gold); }
-
-  /* INTERACTIVE REVIEW SLIP */
-  .review-slip {
-    background: #f7f9ff;
-    color: #0b1126;
-    border-radius: 12px;
-    padding: 24px;
-    margin-top: 16px;
-    border: 1px solid #c9d6ee;
+  .review-link-box {
+    margin-top:20px; padding:18px; background:#0f1b3d;
+    border-left:4px solid var(--gold); border-radius:10px;
   }
-  .review-header {
-    background: #0b1b3a;
-    color: #fff;
-    padding: 16px 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-  }
-  .review-header h3 { margin: 0; font-size: 1.3rem; color: var(--gold); }
-  .review-header p { margin: 4px 0 0; font-size: 0.85rem; color: #cfdcf7; }
-
-  .review-field {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .review-field label {
-    width: 120px;
-    color: #1f2a44;
-    font-weight: 600;
-    margin: 0;
-  }
-  .review-field input {
-    flex: 1;
-    background: #fff;
-    color: #111;
-    border: 1px solid #9aa9c7;
-  }
-
-  .rating-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 18px;
-  }
-  .rating-table th, .rating-table td {
-    padding: 10px 6px;
-    text-align: center;
-    border-bottom: 1px solid #dbe4f5;
-    color: #1f2a44;
-  }
-  .rating-table th:first-child, .rating-table td:first-child {
-    text-align: left;
-    font-weight: 600;
-  }
-  .rating-table input[type="radio"] {
-    width: 18px;
-    height: 18px;
-    accent-color: #0b5cff;
-  }
-
-  .open-question { margin-top: 18px; }
-  .open-question label {
-    color: #1f2a44;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .open-question textarea {
-    width: 100%;
-    min-height: 70px;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #9aa9c7;
-    background: #fff;
-    color: #111;
-    font-family: inherit;
-  }
-
-  .review-btn {
-    background: #0b1b3a;
-    color: #fff;
-    margin-top: 20px;
-  }
-  .thank-you {
-    margin-top: 16px;
-    color: #0b6b2b;
-    font-weight: 700;
-    text-align: center;
+  .review-link-btn {
+    display:inline-block; padding:12px 20px; margin-top:10px;
+    background:linear-gradient(90deg,var(--gold),#f2c879);
+    color:#080c1a; font-weight:700; border-radius:10px;
+    text-decoration:none; font-size:1rem;
   }
 </style>
 </head>
@@ -210,22 +73,17 @@
   <h1>🛰️ ORBIT-AI Invitation</h1>
   <div class="sub">Accessible Astronomy & Space Science Platform — University of Karachi</div>
 
-  <!-- REGISTRATION FORM -->
   <div id="formSection" class="card">
     <h2>Participant Registration</h2>
     <form id="regForm">
       <label>Recipient Name:</label>
       <input type="text" id="name" required />
-
       <label>Department:</label>
       <input type="text" id="department" required />
-
       <label>Seat No.:</label>
       <input type="text" id="seat" required />
-
       <label>Semester / Year:</label>
       <input type="text" id="semester" required />
-
       <label>Academic Level:</label>
       <select id="academic" required>
         <option value="">Select</option>
@@ -234,15 +92,12 @@
         <option>PhD</option>
         <option>Faculty / Lecturer</option>
       </select>
-
       <label>Space Science Interest:</label>
       <input type="text" id="interest" required />
-
       <button type="submit">Open My Invitation Envelope 🚀</button>
     </form>
   </div>
 
-  <!-- INVITE CONTENT -->
   <div id="inviteSection" class="hidden">
     <div class="stage">
       <div class="envelope-box">
@@ -264,89 +119,13 @@
     <h3 class="section-title">3. Scan & Visit ORBIT-AI</h3>
     <p>Scan the QR code on your pass to open <b>https://maryamkhan-orbit-ai-uok.streamlit.app</b>.</p>
 
-    <h3 class="section-title">4. Fill Your Student Review Slip</h3>
-
-    <div class="review-slip">
-      <div class="review-header">
-        <h3>ORBIT-AI — Student Review Slip</h3>
-        <p>LECTURER FEEDBACK · SPACE & SCIENCE LEARNING<br>WEBSITE: maryamkhan-orbit-ai-uok.streamlit.app</p>
-      </div>
-
-      <form id="reviewForm" action="https://formspree.io/f/meakplgy" method="POST">
-        <div class="review-field">
-          <label>Name:</label>
-          <input type="text" name="name" required />
-        </div>
-        <div class="review-field">
-          <label>Department:</label>
-          <input type="text" name="department" required />
-        </div>
-        <div class="review-field">
-          <label>Designation:</label>
-          <input type="text" name="designation" required />
-        </div>
-
-        <p style="font-weight:700; margin-top:20px; color:#1f2a44;">
-          Please rate each area (1 = Low, 5 = High):
-        </p>
-
-        <table class="rating-table">
-          <tr><th>Area</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
-          <tr>
-            <td>Interface & usability</td>
-            <td><input type="radio" name="interface" value="1" required /></td>
-            <td><input type="radio" name="interface" value="2" /></td>
-            <td><input type="radio" name="interface" value="3" /></td>
-            <td><input type="radio" name="interface" value="4" /></td>
-            <td><input type="radio" name="interface" value="5" /></td>
-          </tr>
-          <tr>
-            <td>Scientific accuracy</td>
-            <td><input type="radio" name="accuracy" value="1" required /></td>
-            <td><input type="radio" name="accuracy" value="2" /></td>
-            <td><input type="radio" name="accuracy" value="3" /></td>
-            <td><input type="radio" name="accuracy" value="4" /></td>
-            <td><input type="radio" name="accuracy" value="5" /></td>
-          </tr>
-          <tr>
-            <td>AI Assistant usefulness</td>
-            <td><input type="radio" name="ai" value="1" required /></td>
-            <td><input type="radio" name="ai" value="2" /></td>
-            <td><input type="radio" name="ai" value="3" /></td>
-            <td><input type="radio" name="ai" value="4" /></td>
-            <td><input type="radio" name="ai" value="5" /></td>
-          </tr>
-          <tr>
-            <td>Educational value</td>
-            <td><input type="radio" name="edu" value="1" required /></td>
-            <td><input type="radio" name="edu" value="2" /></td>
-            <td><input type="radio" name="edu" value="3" /></td>
-            <td><input type="radio" name="edu" value="4" /></td>
-            <td><input type="radio" name="edu" value="5" /></td>
-          </tr>
-        </table>
-
-        <div class="open-question">
-          <label>What did you like most?</label>
-          <textarea name="liked_most"></textarea>
-        </div>
-
-        <div class="open-question">
-          <label>Suggestions for improvement?</label>
-          <textarea name="suggestions"></textarea>
-        </div>
-
-        <button type="submit" class="review-btn">Submit Review ✅</button>
-      </form>
-
-      <div id="reviewDone" class="thank-you hidden">
-        ✅ Thank you for reviewing ORBIT-AI!
-      </div>
+    <div class="review-link-box">
+      <h3 style="margin:0; color:var(--gold);">4. Student Review Slip</h3>
+      <p style="margin-top:8px; color:#cfdcf7;">
+        After exploring ORBIT-AI, please fill the Student Review Slip using the separate link below:
+      </p>
+      <a href="review.html" class="review-link-btn">Open Student Review Slip ✅</a>
     </div>
-
-    <p style="text-align:center; color:#9fb0d0; font-size:0.8rem; margin-top:24px;">
-      Thank you for reviewing ORBIT-AI.
-    </p>
   </div>
 </div>
 
@@ -355,7 +134,6 @@
 
   document.getElementById("regForm").addEventListener("submit", function(e) {
     e.preventDefault();
-
     const name = document.getElementById("name").value.trim();
     document.getElementById("passName").textContent = name;
 
@@ -375,29 +153,6 @@
 
     setTimeout(() => document.getElementById("flap").classList.add("open"), 350);
     setTimeout(() => document.getElementById("passAnim").classList.add("pop"), 1150);
-  });
-
-  document.getElementById("reviewForm").addEventListener("submit", async function(e) {
-    e.preventDefault();
-    const form = e.target;
-    const data = new FormData(form);
-
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: data,
-        headers: { "Accept": "application/json" }
-      });
-
-      if (response.ok) {
-        form.classList.add("hidden");
-        document.getElementById("reviewDone").classList.remove("hidden");
-      } else {
-        alert("There was a problem submitting your review. Please try again.");
-      }
-    } catch (err) {
-      alert("Network error. Please check your internet connection and try again.");
-    }
   });
 </script>
 </body>
