@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT-AI — Official Space Mission Invitation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --navy: #050814;
+    --card: #0b1126;
+    --gold: #d9a84e;
+    --blue: #00d2ff;
+    --light: #e8eefc;
+    --muted: #9fb0d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #101a3a 0%, #050814 60%, #000000 100%);
+    color: var(--light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+  }
+  .container { max-width: 950px; width: 100%; }
+  h1 { color: var(--gold); font-size: 2rem; margin-bottom: 4px; letter-spacing: 1px; }
+  .sub { color: var(--muted); margin-bottom: 20px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid #1e2c55;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+  label { display: block; margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 4px;
+    border-radius: 8px;
+    border: 1px solid #263a6e;
+    background: #060b1c;
+    color: var(--light);
+    font-size: 0.95rem;
+  }
+  button {
+    margin-top: 18px;
+    background: linear-gradient(90deg, var(--gold), #f2c879);
+    color: #080c1a;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100%;
+  }
+  button:hover { filter: brightness(1.08); }
+
+  .hidden { display: none; }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px 0;
+  }
+
+  .envelope-wrap {
+    position: relative;
+    max-width: 720px;
+    width: 100%;
+    animation: fadeIn 0.8s ease;
+  }
+  .envelope-img {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #2b3f78;
+  }
+
+  .pass-wrapper {
+    margin-top: 24px;
+    max-width: 720px;
+    width: 100%;
+    display: none;
+    animation: popOut 0.9s ease forwards;
+  }
+  .pass-wrapper.show { display: block; }
+  @keyframes popOut {
+    0% { transform: translateY(-60px) scale(0.85); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .pass-stage {
+    position: relative;
+    width: 100%;
+  }
+  .pass-img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+  }
+  .pass-overlay-name {
+    position: absolute;
+    left: 13%;
+    bottom: 12.5%;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: rgba(5, 8, 20, 0.55);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .pass-overlay-qr {
+    position: absolute;
+    right: 6.2%;
+    top: 17%;
+    background: #fff;
+    padding: 6px;
+    border-radius: 8px;
+  }
+  #qrcode { width: 140px; height: 140px; }
+
+  .section-title { margin-top: 36px; color: var(--gold); font-size: 1.3rem; }
+  .guide-img {
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: 1px solid #2b3f78;
+    background: #fff;
+  }
+
+  .tip-box {
+    margin-top: 24px;
+    padding: 14px 16px;
+    background: #0f1b3d;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #dbe6ff;
+  }
+  .footer { margin-top: 30px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+
+  @media (max-width: 650px) {
+    .pass-overlay-name { font-size: 0.72rem; bottom: 10%; left: 11%; }
+    #qrcode { width: 100px; height: 100px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🛰️ ORBIT-AI Invitation</h1>
+  <div class="sub">Accessible Astronomy & Space Science Platform — University of Karachi (UoK)</div>
+
+  <!-- FORM -->
+  <div id="formSection" class="card">
+    <h2>Participant Registration</h2>
+    <form id="regForm">
+      <label>Recipient Name:</label>
+      <input type="text" id="name" required placeholder="Enter your full name" />
+
+      <label>Department:</label>
+      <input type="text" id="department" required placeholder="e.g., Physics / Computer Science" />
+
+      <label>Seat No.:</label>
+      <input type="text" id="seat" required placeholder="Enter your Seat Number" />
+
+      <label>Current Semester / Year:</label>
+      <input type="text" id="semester" required placeholder="e.g., 6th Semester / 3rd Year" />
+
+      <label>Academic Level:</label>
+      <select id="academic" required>
+        <option value="">Select Academic Level</option>
+        <option>BS / Undergraduate</option>
+        <option>MS / MPhil</option>
+        <option>PhD</option>
+        <option>Faculty / Lecturer</option>
+      </select>
+
+      <label>Your Interest in a Specific Domain of Space Science:</label>
+      <input type="text" id="interest" required placeholder="e.g., Orbital Mechanics, Exoplanets, AI in Astronomy" />
+
+      <button type="submit">Generate My Space Pass 🚀</button>
+    </form>
+  </div>
+
+  <!-- ENVELOPE + PASS + GUIDES -->
+  <div id="inviteSection" class="hidden">
+    <div class="stage">
+      <div class="envelope-wrap">
+        <img src="images/envelope.png" alt="ORBIT-AI Envelope" class="envelope-img" />
+      </div>
+      <div class="sub" id="openingText" style="margin-top:12px;">Opening your cosmic envelope...</div>
+    </div>
+
+    <div id="passSection" class="pass-wrapper">
+      <div class="pass-stage">
+        <img src="images/pass.png" alt="ORBIT-AI Pass" class="pass-img" />
+        <div class="pass-overlay-name">Recipient: <span id="passName"></span></div>
+        <div class="pass-overlay-qr">
+          <div id="qrcode"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-title">2. ORBIT-AI Assistant — Questions & Expected Answers</h3>
+    <img src="images/ai-assistance.png" alt="ORBIT-AI Assistant Guide" class="guide-img" />
+
+    <h3 class="section-title">3. Lecturer / Participant Review Slip</h3>
+    <img src="images/review.png" alt="ORBIT-AI Review Slip" class="guide-img" />
+
+    <div class="tip-box">
+      <strong>💡 Tip:</strong> The QR code on your pass opens <code>https://maryamkhan-orbit-ai-uok.streamlit.app</code>.
+      Ask ORBIT-AI the questions shown in the Assistant guide, then fill out the Review Slip and return it to the ORBIT-AI team.
+    </div>
+
+    <div class="footer">
+      ORBIT-AI · AI + Data Science + Real-World Space Datasets · UoK 2026
+    </div>
+  </div>
+</div>
+
+<script>
+  const TARGET_URL = "https://maryamkhan-orbit-ai-uok.streamlit.app";
+
+  document.getElementById("regForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    document.getElementById("passName").textContent = name;
+
+    document.getElementById("formSection").classList.add("hidden");
+    document.getElementById("inviteSection").classList.remove("hidden");
+
+    const qrContainer = document.getElementById("qrcode");
+    qrContainer.innerHTML = "";
+    new QRCode(qrContainer, {
+      text: TARGET_URL,
+      width: 140,
+      height: 140,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    setTimeout(() => {
+      document.getElementById("openingText").textContent = "Your ORBIT-AI Pass is ready!";
+      document.getElementById("passSection").classList.add("show");
+      document.getElementById("passSection").scrollIntoView({ behavior: "smooth" });
+    }, 900);
+  });
+</script>
+</body>
+</html>
