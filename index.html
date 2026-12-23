@@ -46,7 +46,7 @@
   }
   .hidden { display: none; }
 
-  /* VIDEO-LIKE ENVELOPE + PASS ANIMATION */
+  /* ENVELOPE + PASS ANIMATION */
   .stage {
     position: relative;
     height: 400px;
@@ -265,7 +265,6 @@
     <p>Scan the QR code on your pass to open <b>https://maryamkhan-orbit-ai-uok.streamlit.app</b>.</p>
 
     <h3 class="section-title">4. Fill Your Student Review Slip</h3>
-    <img src="images/student-review.png" class="guide-img" alt="Student Review Slip Reference" />
 
     <div class="review-slip">
       <div class="review-header">
@@ -273,7 +272,6 @@
         <p>LECTURER FEEDBACK · SPACE & SCIENCE LEARNING<br>WEBSITE: maryamkhan-orbit-ai-uok.streamlit.app</p>
       </div>
 
-      <!-- FORMSPREE-INTEGRATED FORM -->
       <form id="reviewForm" action="https://formspree.io/f/meakplgy" method="POST">
         <div class="review-field">
           <label>Name:</label>
@@ -293,14 +291,7 @@
         </p>
 
         <table class="rating-table">
-          <tr>
-            <th>Area</th>
-            <th>1</th>
-            <th>2</th>
-            <th>3</th>
-            <th>4</th>
-            <th>5</th>
-          </tr>
+          <tr><th>Area</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
           <tr>
             <td>Interface & usability</td>
             <td><input type="radio" name="interface" value="1" required /></td>
@@ -362,7 +353,6 @@
 <script>
   const TARGET_URL = "https://maryamkhan-orbit-ai-uok.streamlit.app";
 
-  // Registration + Envelope/Pass animation
   document.getElementById("regForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -383,15 +373,12 @@
       correctLevel: QRCode.CorrectLevel.H
     });
 
-    // Sequence: flap opens -> pass pops out
     setTimeout(() => document.getElementById("flap").classList.add("open"), 350);
     setTimeout(() => document.getElementById("passAnim").classList.add("pop"), 1150);
   });
 
-  // Formspree AJAX submission
   document.getElementById("reviewForm").addEventListener("submit", async function(e) {
     e.preventDefault();
-
     const form = e.target;
     const data = new FormData(form);
 

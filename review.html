@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT-AI — Student Review Slip</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(circle at top, #101a3a 0%, #050814 60%, #000 100%);
+    color: #e8eefc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+  }
+  .container { max-width: 760px; width: 100%; }
+  .review-slip {
+    background: #f7f9ff;
+    color: #0b1126;
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid #c9d6ee;
+  }
+  .review-header {
+    background: #0b1b3a;
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  .review-header h3 { margin: 0; color: #d9a84e; }
+  .review-header p { margin: 6px 0 0; font-size: 0.85rem; color: #cfdcf7; }
+  .review-field { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .review-field label { width: 120px; font-weight: 600; color: #1f2a44; margin: 0; }
+  .review-field input {
+    flex: 1; padding: 10px; border-radius: 8px;
+    border: 1px solid #9aa9c7; background: #fff; color: #111;
+  }
+  .rating-table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+  .rating-table th, .rating-table td {
+    padding: 10px 6px; text-align: center; border-bottom: 1px solid #dbe4f5; color: #1f2a44;
+  }
+  .rating-table th:first-child, .rating-table td:first-child { text-align: left; font-weight: 600; }
+  .rating-table input[type="radio"] { width: 18px; height: 18px; accent-color: #0b5cff; }
+  .open-question { margin-top: 18px; }
+  .open-question label { font-weight: 600; color: #1f2a44; }
+  .open-question textarea {
+    width: 100%; min-height: 70px; padding: 10px; border-radius: 8px;
+    border: 1px solid #9aa9c7; background: #fff; color: #111; font-family: inherit;
+  }
+  .review-btn {
+    width: 100%; padding: 12px; margin-top: 20px;
+    background: #0b1b3a; color: #fff; font-weight: 700;
+    border: none; border-radius: 10px; cursor: pointer;
+  }
+  .thank-you { margin-top: 16px; color: #0b6b2b; font-weight: 700; text-align: center; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="review-slip">
+    <div class="review-header">
+      <h3>ORBIT-AI — Student Review Slip</h3>
+      <p>LECTURER FEEDBACK · SPACE & SCIENCE LEARNING<br>WEBSITE: maryamkhan-orbit-ai-uok.streamlit.app</p>
+    </div>
+
+    <form id="reviewForm" action="https://formspree.io/f/meakplgy" method="POST">
+      <div class="review-field">
+        <label>Name:</label>
+        <input type="text" name="name" required />
+      </div>
+      <div class="review-field">
+        <label>Department:</label>
+        <input type="text" name="department" required />
+      </div>
+      <div class="review-field">
+        <label>Designation:</label>
+        <input type="text" name="designation" required />
+      </div>
+
+      <p style="font-weight:700; margin-top:20px; color:#1f2a44;">
+        Please rate each area (1 = Low, 5 = High):
+      </p>
+
+      <table class="rating-table">
+        <tr><th>Area</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+        <tr>
+          <td>Interface & usability</td>
+          <td><input type="radio" name="interface" value="1" required /></td>
+          <td><input type="radio" name="interface" value="2" /></td>
+          <td><input type="radio" name="interface" value="3" /></td>
+          <td><input type="radio" name="interface" value="4" /></td>
+          <td><input type="radio" name="interface" value="5" /></td>
+        </tr>
+        <tr>
+          <td>Scientific accuracy</td>
+          <td><input type="radio" name="accuracy" value="1" required /></td>
+          <td><input type="radio" name="accuracy" value="2" /></td>
+          <td><input type="radio" name="accuracy" value="3" /></td>
+          <td><input type="radio" name="accuracy" value="4" /></td>
+          <td><input type="radio" name="accuracy" value="5" /></td>
+        </tr>
+        <tr>
+          <td>AI Assistant usefulness</td>
+          <td><input type="radio" name="ai" value="1" required /></td>
+          <td><input type="radio" name="ai" value="2" /></td>
+          <td><input type="radio" name="ai" value="3" /></td>
+          <td><input type="radio" name="ai" value="4" /></td>
+          <td><input type="radio" name="ai" value="5" /></td>
+        </tr>
+        <tr>
+          <td>Educational value</td>
+          <td><input type="radio" name="edu" value="1" required /></td>
+          <td><input type="radio" name="edu" value="2" /></td>
+          <td><input type="radio" name="edu" value="3" /></td>
+          <td><input type="radio" name="edu" value="4" /></td>
+          <td><input type="radio" name="edu" value="5" /></td>
+        </tr>
+      </table>
+
+      <div class="open-question">
+        <label>What did you like most?</label>
+        <textarea name="liked_most"></textarea>
+      </div>
+
+      <div class="open-question">
+        <label>Suggestions for improvement?</label>
+        <textarea name="suggestions"></textarea>
+      </div>
+
+      <button type="submit" class="review-btn">Submit Review ✅</button>
+    </form>
+
+    <div id="reviewDone" class="thank-you hidden">✅ Thank you for reviewing ORBIT-AI!</div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("reviewForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { "Accept": "application/json" }
+      });
+      if (response.ok) {
+        form.classList.add("hidden");
+        document.getElementById("reviewDone").classList.remove("hidden");
+      } else {
+        alert("There was a problem submitting your review. Please try again.");
+      }
+    } catch (err) {
+      alert("Network error. Please try again.");
+    }
+  });
+</script>
+</body>
+</html>
