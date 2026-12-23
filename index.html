@@ -46,48 +46,58 @@
   }
   .hidden { display: none; }
 
-  /* ENVELOPE + PASS ANIMATION */
+  /* VIDEO-LIKE ENVELOPE + PASS ANIMATION */
   .stage {
     position: relative;
-    height: 360px;
-    margin: 30px auto;
+    height: 400px;
+    margin: 24px auto;
     max-width: 720px;
-    perspective: 1200px;
+    perspective: 1400px;
     overflow: hidden;
   }
   .envelope-box {
     position: absolute;
     bottom: 20px; left: 50%;
     transform: translateX(-50%);
-    width: 360px; height: 220px;
-    background: #0e1837;
+    width: 380px; height: 230px;
+    background: linear-gradient(135deg, #09112b, #14204a);
     border: 2px solid #2b3f78;
-    border-radius: 12px;
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.65);
+  }
+  .envelope-label {
+    position: absolute;
+    bottom: 18px; width: 100%;
+    text-align: center;
+    color: #9fb0d0;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
   }
   .flap {
     position: absolute; top: 0; left: 0;
-    width: 100%; height: 105px;
-    background: #13214a;
+    width: 100%; height: 115px;
+    background: #152552;
     border-bottom: 2px solid #2b3f78;
     transform-origin: top;
-    transition: transform 1s ease;
-    z-index: 4;
+    transition: transform 1.1s ease;
+    z-index: 6;
+    border-radius: 12px 12px 0 0;
   }
   .flap.open { transform: rotateX(180deg); }
 
   .pass-anim {
     position: absolute;
-    left: 50%; bottom: 30px;
-    transform: translateX(-50%) translateY(120px) scale(0.8);
+    left: 50%; bottom: 35px;
+    transform: translateX(-50%) translateY(140px) scale(0.75);
     opacity: 0;
     width: 640px;
-    transition: all 1.2s cubic-bezier(.2,.9,.3,1.2);
-    z-index: 2;
+    transition: transform 1.3s cubic-bezier(.2,.9,.3,1.15), opacity 0.9s ease;
+    z-index: 4;
   }
   .pass-anim.pop {
-    transform: translateX(-50%) translateY(-160px) scale(1);
+    transform: translateX(-50%) translateY(-175px) scale(1);
     opacity: 1;
-    z-index: 5;
+    z-index: 8;
   }
   .pass-stage { position: relative; width: 100%; }
   .pass-img { width: 100%; border-radius: 12px; display: block; }
@@ -165,9 +175,7 @@
     accent-color: #0b5cff;
   }
 
-  .open-question {
-    margin-top: 18px;
-  }
+  .open-question { margin-top: 18px; }
   .open-question label {
     color: #1f2a44;
     font-weight: 600;
@@ -239,6 +247,7 @@
     <div class="stage">
       <div class="envelope-box">
         <div id="flap" class="flap"></div>
+        <div class="envelope-label">ORBIT-AI Official Invitation</div>
       </div>
       <div id="passAnim" class="pass-anim">
         <div class="pass-stage">
@@ -255,11 +264,13 @@
     <h3 class="section-title">3. Scan & Visit ORBIT-AI</h3>
     <p>Scan the QR code on your pass to open <b>https://maryamkhan-orbit-ai-uok.streamlit.app</b>.</p>
 
-    <h3 class="section-title">4. Fill Your Lecturer Review Slip</h3>
+    <h3 class="section-title">4. Fill Your Student Review Slip</h3>
+    <img src="images/student-review.png" class="guide-img" alt="Student Review Slip Reference" />
+
     <div class="review-slip">
       <div class="review-header">
-        <h3>ORBIT-AI — Lecturer Review Slip</h3>
-        <p>https://maryamkhan-orbit-ai-uok.streamlit.app</p>
+        <h3>ORBIT-AI — Student Review Slip</h3>
+        <p>LECTURER FEEDBACK · SPACE & SCIENCE LEARNING<br>WEBSITE: maryamkhan-orbit-ai-uok.streamlit.app</p>
       </div>
 
       <!-- FORMSPREE-INTEGRATED FORM -->
@@ -351,7 +362,7 @@
 <script>
   const TARGET_URL = "https://maryamkhan-orbit-ai-uok.streamlit.app";
 
-  // Registration animation
+  // Registration + Envelope/Pass animation
   document.getElementById("regForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -372,11 +383,12 @@
       correctLevel: QRCode.CorrectLevel.H
     });
 
-    setTimeout(() => document.getElementById("flap").classList.add("open"), 400);
-    setTimeout(() => document.getElementById("passAnim").classList.add("pop"), 1200);
+    // Sequence: flap opens -> pass pops out
+    setTimeout(() => document.getElementById("flap").classList.add("open"), 350);
+    setTimeout(() => document.getElementById("passAnim").classList.add("pop"), 1150);
   });
 
-  // Review Formspree submission via AJAX (so page doesn't reload)
+  // Formspree AJAX submission
   document.getElementById("reviewForm").addEventListener("submit", async function(e) {
     e.preventDefault();
 
